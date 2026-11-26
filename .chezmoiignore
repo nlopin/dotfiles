@@ -1,0 +1,14 @@
+README.md
+LICENSE
+
+{{- if ne .chezmoi.os "darwin" }}
+# fish is the login shell only on the Mac.
+.config/fish
+.config/fish/**
+{{- end }}
+
+{{- if ne .chezmoi.os "linux" }}
+# Tools on the Mac come from Homebrew.
+.config/mise
+.config/mise/**
+{{- end }}

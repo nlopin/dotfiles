@@ -1,0 +1,11 @@
+# Managed by chezmoi. Read by every zsh, including non-interactive ones.
+typeset -U path PATH
+path=("$HOME/bin" "$HOME/.local/bin" $path)
+{{- if .isMac }}
+# Homebrew is set up in ~/.zprofile (after macOS path_helper).
+[ -f "$HOME/.cargo/env" ] && . "$HOME/.cargo/env"
+{{- end }}
+# mise shims: tools are on PATH in scripts and in Claude Code hooks too.
+[ -d "$HOME/.local/share/mise/shims" ] && path=("$HOME/.local/share/mise/shims" $path)
+export EDITOR=nvim
+export VISUAL=nvim

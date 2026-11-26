@@ -1,0 +1,14 @@
+{{- if .isLinux -}}
+#!/bin/sh
+# Install per-user CLI tools with mise. Runs again when the mise config changes.
+# mise config hash: {{ include "dot_config/mise/config.toml.tmpl" | sha256sum }}
+set -eu
+
+export PATH="$HOME/.local/bin:$PATH"
+if ! command -v mise >/dev/null 2>&1; then
+    echo "chezmoi: install mise"
+    curl -fsSL https://mise.run | sh
+fi
+mise install --yes
+mise reshim
+{{ end -}}

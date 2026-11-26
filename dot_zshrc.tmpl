@@ -1,0 +1,64 @@
+# Managed by chezmoi. Edit with: chezmoi edit ~/.zshrc
+
+# --- History ---------------------------------------------------------------
+HISTFILE="$HOME/.zsh_history"
+HISTSIZE=100000
+SAVEHIST=100000
+setopt extended_history share_history hist_ignore_all_dups hist_ignore_space hist_reduce_blanks
+setopt auto_cd interactive_comments no_beep
+
+# --- Keys (emacs mode, prefix history search on arrows like fish) ----------
+bindkey -e
+autoload -Uz up-line-or-beginning-search down-line-or-beginning-search
+zle -N up-line-or-beginning-search
+zle -N down-line-or-beginning-search
+bindkey '^[[A' up-line-or-beginning-search
+bindkey '^[[B' down-line-or-beginning-search
+bindkey '^[OA' up-line-or-beginning-search
+bindkey '^[OB' down-line-or-beginning-search
+
+# --- Completion ------------------------------------------------------------
+ZPLUGINS="$HOME/.local/share/zsh/plugins"
+fpath=("$ZPLUGINS/zsh-completions/src" "$ZPLUGINS/pure" $fpath)
+autoload -Uz compinit && compinit -d "${XDG_CACHE_HOME:-$HOME/.cache}/zcompdump"
+zstyle ':completion:*' menu select
+zstyle ':completion:*' matcher-list 'm:{a-z}={A-Z}'
+
+# --- Prompt (pure, same as fish on the Mac) --------------------------------
+autoload -Uz promptinit && promptinit
+prompt pure 2>/dev/null
+
+# --- Tools -----------------------------------------------------------------
+command -v mise   >/dev/null && eval "$(mise activate zsh)"
+command -v fzf    >/dev/null && source <(fzf --zsh)
+command -v zoxide >/dev/null && eval "$(zoxide init zsh --cmd z)"
+
+# --- Aliases (shared with fish) --------------------------------------------
+[ -f "$HOME/.config/shell/aliases.sh" ] && source "$HOME/.config/shell/aliases.sh"
+{{- if .isMac }}
+
+# --- Mac only --------------------------------------------------------------
+export PNPM_HOME="$HOME/Library/pnpm"
+path=("$PNPM_HOME/bin" $path "$HOME/.docker/bin")
+[ -f "$HOME/.local/bin/env" ] && . "$HOME/.local/bin/env"
+
+# >>> conda initialize >>>
+if [ -x "$HOME/miniconda3/bin/conda" ]; then
+    __conda_setup="$("$HOME/miniconda3/bin/conda" 'shell.zsh' 'hook' 2>/dev/null)"
+    [ $? -eq 0 ] && eval "$__conda_setup"
+    unset __conda_setup
+fi
+# <<< conda initialize <<<
+
+export SDKMAN_DIR="$HOME/.sdkman"
+[[ -s "$SDKMAN_DIR/bin/sdkman-init.sh" ]] && source "$SDKMAN_DIR/bin/sdkman-init.sh"
+{{- end }}
+
+# Machine-specific additions that do not belong in the shared repo.
+[ -f "$HOME/.zshrc.local" ] && source "$HOME/.zshrc.local"
+
+# --- Plugins that must load last -------------------------------------------
+[ -f "$ZPLUGINS/zsh-autosuggestions/zsh-autosuggestions.zsh" ] && \
+    source "$ZPLUGINS/zsh-autosuggestions/zsh-autosuggestions.zsh"
+[ -f "$ZPLUGINS/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh" ] && \
+    source "$ZPLUGINS/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"

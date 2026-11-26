@@ -1,0 +1,21 @@
+[user]
+	name = Nikolai Lopin
+	email = code@lopin.me
+	signingkey = C5E12576DBC5E7CB
+[core]
+	excludesfile = ~/.config/git/ignore
+{{- if .isMac }}
+	ignorecase = true
+{{- end }}
+[init]
+	defaultBranch = main
+[pull]
+	ff = only
+[filter "lfs"]
+	clean = git-lfs clean -- %f
+	smudge = git-lfs smudge -- %f
+	process = git-lfs filter-process
+	required = true
+[include]
+	# Machine-specific settings (credentials helpers, signing) live here.
+	path = ~/.gitconfig.local

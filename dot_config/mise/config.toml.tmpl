@@ -1,0 +1,13 @@
+{{- if .isLinux -}}
+# CLI tools for Linux hosts, installed per user (no sudo).
+# On the Mac the same tools come from Homebrew.
+[tools]
+neovim = "latest"
+fzf = "latest"
+jq = "latest"
+zoxide = "latest"
+ripgrep = "latest"
+fd = "latest"
+gh = "latest"
+node = "lts"
+{{- end }}
