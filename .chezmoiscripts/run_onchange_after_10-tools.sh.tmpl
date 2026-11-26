@@ -9,6 +9,6 @@ if ! command -v mise >/dev/null 2>&1; then
     echo "chezmoi: install mise"
     curl -fsSL https://mise.run | sh
 fi
-mise install --yes
+mise install --yes || echo "chezmoi: some mise tools failed. Install the system packages that the checks print, then run chezmoi apply again."
 mise reshim
 {{ end -}}

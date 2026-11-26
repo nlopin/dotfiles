@@ -29,7 +29,7 @@ Shell, git, Neovim, and Claude Code configuration for all my machines.
 3. Install the missing system packages (Linux):
 
    ```sh
-   sudo apt install -y zsh build-essential unzip
+   sudo apt install -y zsh build-essential unzip libatomic1
    ```
 
 4. Set zsh as the login shell:
